@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob: mediastream:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14100D">
+<title>FriendRoom · vào phòng</title>
+<link rel="stylesheet" href="app.css" integrity="sha384-wEDlNxPJMB8/QSbp4RM9/rPCgi90PZjjrWrwsXdEgpfb61cMW4YI8pCWExe2MmZd">
+<script type="module" src="app.js" integrity="sha384-wlKWTCL92k7oH8E0EliWUAXP3y81BKl6MyCn1w5OD1ULkThylMgrNioCYFRtl9O9"></script>
+</head>
+<body data-screen="join">
+<header class="top">
+  <div class="brand"><span class="lamp" aria-hidden="true"></span>FriendRoom</div>
+  <div class="room-info"><span id="room-name"></span> <span id="count" class="count"></span></div>
+</header>
+
+<main>
+  <section id="screen-join" class="screen card">
+    <h1>Vào phòng của bạn bè</h1>
+    <p class="lead">Không cần cài gì. Dán lời mời chủ phòng gửi cho bạn, rồi gửi lại cho họ mã trả lời.</p>
+    <label class="field">Lời mời
+      <textarea id="invite" rows="4" placeholder="FR1-…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    </label>
+    <label class="field">Tên của bạn
+      <input id="name" maxlength="32" autocomplete="nickname" placeholder="Ví dụ: Minh">
+    </label>
+    <label class="check"><input type="checkbox" id="use-mic" checked> Dùng micro để nói chuyện</label>
+    <button id="btn-make" class="primary">Tạo mã trả lời</button>
+    <p id="join-error" class="error" role="alert"></p>
+  </section>
+
+  <section id="screen-reply" class="screen card" hidden>
+    <h1>Gửi mã này cho chủ phòng</h1>
+    <ol class="steps">
+      <li>Bấm <b>Sao chép mã</b> rồi gửi cho chủ phòng (Zalo, Messenger…).</li>
+      <li>Chủ phòng dán mã vào app. Bạn sẽ tự vào phòng chờ, giữ nguyên trang này.</li>
+    </ol>
+    <textarea id="reply" rows="5" readonly spellcheck="false"></textarea>
+    <button id="btn-copy" class="primary">Sao chép mã</button>
+    <p id="reply-status" class="status" role="status"></p>
+    <button id="btn-restart" class="ghost">Tạo mã mới</button>
+  </section>
+
+  <section id="screen-wait" class="screen card" hidden>
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="wait-text" class="status" role="status"></p>
+  </section>
+
+  <section id="screen-room" class="screen room" hidden>
+    <div class="stage">
+      <video id="share" playsinline hidden></video>
+      <p id="no-share" class="placeholder">Chủ phòng chưa chia sẻ gì. Cứ trò chuyện trong lúc chờ nhé.</p>
+      <button id="btn-sound" class="sound" hidden>Chạm để bật âm thanh</button>
+    </div>
+    <div class="controls">
+      <button id="btn-mic" class="pill">Tắt micro</button>
+      <button id="btn-leave" class="pill danger">Rời phòng</button>
+    </div>
+    <ul id="members" class="members" aria-label="Người trong phòng"></ul>
+    <div class="chat">
+      <ol id="chat-list" class="chat-list" aria-live="polite"></ol>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" maxlength="2000" placeholder="Nhắn cho mọi người…" autocomplete="off">
+        <button class="primary">Gửi</button>
+      </form>
+    </div>
+    <div id="voices" hidden></div>
+  </section>
+
+  <section id="screen-ended" class="screen card" hidden>
+    <h1>Đã rời phòng</h1>
+    <p id="ended-text" class="lead"></p>
+    <button id="btn-rejoin" class="primary">Vào lại</button>
+    <button id="btn-home" class="ghost">Dùng lời mời khác</button>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<footer>Trang FriendRoom v<span id="ver"></span> · mã trang <code id="page-id"></code><br>Trang không lưu gì trên máy bạn. Hình, tiếng và tin nhắn đi thẳng tới máy chủ phòng, đã mã hóa.</footer>
+</body>
+</html>
